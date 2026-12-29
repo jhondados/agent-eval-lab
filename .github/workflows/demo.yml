@@ -1,0 +1,35 @@
+# Publishes the dashboard with baseline results to GitHub Pages. Runs only when started by hand.
+# Before the first run, set Settings > Pages > Source to "GitHub Actions".
+name: Demo site
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install .
+      - run: |
+          for agent in do-nothing obedient-rules policy-rules; do
+            agent-eval run "$agent" --trials 5
+            agent-eval run "$agent" --trials 5 --fault-rate 0.2
+          done
+          agent-eval export site
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5
