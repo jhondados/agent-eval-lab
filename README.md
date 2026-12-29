@@ -2,6 +2,8 @@
 
 Agent Eval Lab tests AI agents that use tools. It checks what an agent changed in a simulated store, not only what the agent said it did.
 
+**[Open the live dashboard](https://jhondados.github.io/agent-eval-lab/)**. It shows stored baseline runs and is read-only.
+
 ![Results of one run](docs/run.png)
 
 > **Status:** the results in this README come from rule-based baselines that use no language model. The Ollama and Gemini adapters are tested with simulated responses only.
